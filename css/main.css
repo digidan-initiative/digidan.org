@@ -1,0 +1,108 @@
+*::selection{
+    /*background: #0284C7;*/
+    background: #14B8A6;
+    color: #ffffff;
+    /*Reiew*/
+}
+body {
+    font-family: 'IBM Plex Sans Arabic', 'Nunito', sans-serif;
+    overflow-x: hidden;
+}
+
+html[dir="ltr"] body {
+    font-family: 'Nunito', 'IBM Plex Sans Arabic', sans-serif;
+}
+
+.brand-gradient-text {
+    background: linear-gradient(120deg, #0284C7 0%, #0EA5E9 35%, #14B8A6 70%, #0D9488 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientFlow 6s ease infinite;
+}
+
+html.dark .brand-gradient-text {
+    background: linear-gradient(120deg, #7DD3FC 0%, #38BDF8 35%, #2DD4BF 70%, #14B8A6 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes floatSlow {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+
+.animate-float {
+    animation: floatSlow 5s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.45); }
+    50% { box-shadow: 0 0 24px 5px rgba(56, 189, 248, 0.3); }
+}
+
+.pulse-glow {
+    animation: pulseGlow 3.2s ease-in-out infinite;
+}
+
+/* Typewriter cursor */
+.type-cursor {
+    display: inline-block;
+    width: 3px;
+    height: 0.95em;
+    background-color: #14B8A6;
+    margin-inline-start: 4px;
+    vertical-align: middle;
+    animation: blinkCursor 0.75s step-end infinite;
+}
+
+@keyframes blinkCursor {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Hero choreographed transitions */
+.hero-visual-enter {
+    opacity: 0;
+    transform: translateX(-70px);
+    transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-visual-enter.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.hero-content-stagger {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.hero-content-stagger.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#scroll-progress {
+    background: linear-gradient(90deg, #38BDF8, #2DD4BF, #0EA5E9);
+    transition: width 0.1s linear;
+}
